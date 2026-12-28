@@ -7,6 +7,7 @@ import type Model from 'flarum/common/Model';
 import Discussion from 'flarum/common/models/Discussion';
 import Post from 'flarum/common/models/Post';
 import classList from 'flarum/common/utils/classList';
+import Comment from 'flarum/forum/components/Comment';
 import CommentPost from 'flarum/forum/components/CommentPost';
 import DiscussionListItem from 'flarum/forum/components/DiscussionListItem';
 import PostComponent from 'flarum/forum/components/Post';
@@ -30,6 +31,14 @@ type FlagifyDiscussion = Discussion & {
 
 type FlagifyCommentPostComponent = CommentPost & {
   flagifyRevealed: boolean;
+  commentVnode?: {
+    attrs: Record<string, unknown>;
+  };
+};
+
+type FlagifyCommentAttrs = {
+  flagifyRevealed?: boolean;
+  onFlagifyToggle?: () => void;
 };
 
 function forgetUserFlags(post: FlagifyPost): void {
@@ -124,16 +133,34 @@ app.initializers.add(
       );
     });
 
-    extend(CommentPost.prototype, 'content', function (items) {
+    extend(CommentPost.prototype, 'content', function () {
       const component = this as FlagifyCommentPostComponent;
-      const post = component.attrs.post as FlagifyPost;
+      const commentVnode = component.commentVnode;
 
-      if (!post.flagifyHidden() || post.isHidden() || component.isEditing()) {
+      if (commentVnode?.attrs) {
+        commentVnode.attrs.flagifyRevealed = component.flagifyRevealed;
+        commentVnode.attrs.onFlagifyToggle = () => {
+          component.flagifyRevealed = !component.flagifyRevealed;
+        };
+      }
+    });
+
+    extend(Comment.prototype, 'view', function (vnodes) {
+      const post = this.attrs.post as Partial<FlagifyPost> | undefined;
+
+      if (!post || typeof post.flagifyHidden !== 'function' || !post.flagifyHidden() || this.attrs.isHidden || this.attrs.isEditing) {
         return;
       }
 
-      if (post.flagifyMode() === 'warn') {
-        items.unshift(
+      if (!Array.isArray(vnodes)) {
+        return;
+      }
+
+      const attrs = this.attrs as unknown as FlagifyCommentAttrs;
+      const revealed = Boolean(attrs.flagifyRevealed);
+
+      const notice =
+        typeof post.flagifyMode === 'function' && post.flagifyMode() === 'warn' ? (
           <div className="Flagify-notice Flagify-notice--warn" role="note">
             <div className="Flagify-notice-message">
               <Icon name="fas fa-exclamation-triangle" />
@@ -141,19 +168,13 @@ app.initializers.add(
             </div>
             <Button
               className="Button Flagify-notice-toggle"
-              aria-expanded={component.flagifyRevealed ? 'true' : 'false'}
-              onclick={() => {
-                component.flagifyRevealed = !component.flagifyRevealed;
-              }}
+              aria-expanded={revealed ? 'true' : 'false'}
+              onclick={() => attrs.onFlagifyToggle?.()}
             >
-              {app.translator.trans(
-                component.flagifyRevealed ? 'huseyinfiliz-flagify.forum.post.hide_button' : 'huseyinfiliz-flagify.forum.post.show_anyway_button'
-              )}
+              {app.translator.trans(revealed ? 'huseyinfiliz-flagify.forum.post.hide_button' : 'huseyinfiliz-flagify.forum.post.show_anyway_button')}
             </Button>
           </div>
-        );
-      } else {
-        items.unshift(
+        ) : (
           <div className="Flagify-notice Flagify-notice--hidden" role="note">
             <div className="Flagify-notice-message">
               <Icon name="fas fa-flag" />
@@ -161,7 +182,9 @@ app.initializers.add(
             </div>
           </div>
         );
-      }
+
+      // Insert directly after <header className="Post-header"> and before <div className="Post-body">.
+      vnodes.splice(1, 0, notice);
     });
 
     extend(PostControls, 'destructiveControls', function (items, post) {
