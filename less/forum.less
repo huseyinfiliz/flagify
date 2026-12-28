@@ -1,1 +1,88 @@
+// Avoid setting opacity < 1 directly on the <article> element, because that
+// creates a stacking context trapping post dropdowns and user hover cards.
+.Post--flagifyHidden {
+  .Post-header,
+  .Post-header > ul a,
+  .PostUser .PostUser-name,
+  .PostUser .PostUser-name a {
+    color: var(--muted-more-color);
+  }
 
+  .Post-body,
+  .Post-footer,
+  .PostUser-badges,
+  .Post-avatar,
+  .PostUser-avatar,
+  .Post-actions > ul > li > .Button,
+  .Post-controls > .Dropdown-toggle {
+    opacity: 0.55;
+  }
+}
+
+.Post--flagifyWarned:not(.Post--flagifyRevealed) {
+  .Post-body {
+    display: none;
+  }
+}
+
+.DiscussionListItem--flagifyHidden {
+  .DiscussionListItem--hidden();
+}
+
+.Badge--flagifyHidden {
+  background: var(--alert-error-bg, #d83e3e);
+  color: var(--alert-error-color, #fff);
+}
+
+.Flagify-headerStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted-color);
+
+  &--warn {
+    color: var(--alert-error-color, #c05621);
+  }
+}
+
+.Flagify-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  border-radius: var(--border-radius);
+  border-inline-start: 3px solid var(--muted-color);
+  background: var(--control-bg);
+  color: var(--muted-color);
+  font-size: 13px;
+  line-height: 1.5;
+
+  &--warn {
+    border-inline-start-color: #d97706;
+  }
+
+  &--hidden {
+    border-inline-start-color: #d83e3e;
+  }
+}
+
+.Flagify-notice-message {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+
+  > .icon {
+    flex-shrink: 0;
+  }
+}
+
+.Flagify-notice-toggle {
+  flex-shrink: 0;
+}
