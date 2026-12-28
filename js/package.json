@@ -1,7 +1,7 @@
 {
   "name": "@huseyinfiliz/flagify",
   "description": "Automatically quarantine or warn on posts that reach a configurable community flag threshold.",
-  "license": "GPL-1.0-or-later",
+  "license": "MIT",
   "version": "2.0.0",
   "private": true,
   "packageManager": "yarn@1.22.22",

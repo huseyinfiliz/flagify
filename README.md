@@ -1,6 +1,6 @@
 # Flagify
 
-![License](https://img.shields.io/badge/license-GPL--1.0--or--later-blue.svg) [![Latest Stable Version](https://img.shields.io/packagist/v/huseyinfiliz/flagify.svg)](https://packagist.org/packages/huseyinfiliz/flagify) [![Total Downloads](https://img.shields.io/packagist/dt/huseyinfiliz/flagify.svg)](https://packagist.org/packages/huseyinfiliz/flagify)
+![License](https://img.shields.io/badge/license-MIT-blue.svg) [![Latest Stable Version](https://img.shields.io/packagist/v/huseyinfiliz/flagify.svg)](https://packagist.org/packages/huseyinfiliz/flagify) [![Total Downloads](https://img.shields.io/packagist/dt/huseyinfiliz/flagify.svg)](https://packagist.org/packages/huseyinfiliz/flagify)
 
 A [Flarum](https://flarum.org) 2.1 extension that automatically quarantines or adds a collapsible warning notice to posts when community user flags reach a configurable threshold.
 
@@ -47,6 +47,20 @@ Open **Admin → Extensions → Flagify** to configure:
 - **Automatically restore when flags are dismissed** (default: enabled)
 
 Configure the **Exempt from automatic Flagify quarantine** (`discussion.bypassFlagify`) permission under the **Permissions** tab.
+
+> **Important:** Before disabling or uninstalling Flagify, review and restore any quarantined posts so they are not left hidden in the database while the extension is inactive. Rolling back migrations (`php flarum migrate:reset`) resets `is_private` on Flagify-quarantined rows before dropping the columns.
+
+## Translations
+
+Translations are managed externally on Weblate. Only the source English file (`locale/en.yml`) is maintained in this repository.
+
+## Development
+
+```sh
+composer test
+composer analyse
+cd js && yarn install && yarn format-check && yarn build && yarn check-typings
+```
 
 ## Links
 
