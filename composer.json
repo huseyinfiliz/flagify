@@ -1,16 +1,15 @@
 {
     "name": "huseyinfiliz/flagify",
-    "description": "A Flarum extension that automatically hides posts receiving multiple flags.",
+    "description": "Automatically quarantine or warn on posts that reach a configurable community flag threshold.",
     "keywords": [
-        "flag"
+        "flarum",
+        "flags",
+        "moderation",
+        "quarantine",
+        "auto-moderation"
     ],
     "type": "flarum-extension",
     "license": "GPL-1.0-or-later",
-    "require": {
-        "flarum/core": "^2.1",
-        "flarum/flags": "*",
-        "flarum/approval": "*"
-    },
     "authors": [
         {
             "name": "Huseyin Filiz",
@@ -18,63 +17,56 @@
             "role": "Developer"
         }
     ],
+    "homepage": "https://huseyinfiliz.com.tr/sosyal",
+    "support": {
+        "forum": "https://discuss.flarum.org/d/36703-flagify-flag-to-unapprove-extension",
+        "issues": "https://github.com/huseyinfiliz/flagify/issues",
+        "source": "https://github.com/huseyinfiliz/flagify"
+    },
+    "require": {
+        "php": "^8.3",
+        "flarum/core": "^2.1",
+        "flarum/flags": "^2.1"
+    },
+    "require-dev": {
+        "flarum/testing": "^2.1"
+    },
     "autoload": {
         "psr-4": {
-            "huseyinfiliz\\flagify\\": "src/"
+            "huseyinfiliz\\Flagify\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "huseyinfiliz\\Flagify\\Tests\\": "tests/"
         }
     },
     "extra": {
         "flarum-extension": {
-            "title": "Flag to Unapprove",
+            "title": "Flagify",
             "category": "feature",
+            "optional-dependencies": [
+                "flarum/tags",
+                "flarum/audit"
+            ],
             "icon": {
                 "name": "fas fa-flag",
-                "color": "#fff",
+                "color": "#ffffff",
                 "backgroundColor": "#3498db"
             }
         },
-        "flarum-cli": {
-            "modules": {
-                "admin": true,
-                "forum": true,
-                "js": true,
-                "jsCommon": true,
-                "css": true,
-                "locale": true,
-                "gitConf": true,
-                "githubActions": true,
-                "prettier": true,
-                "typescript": true,
-                "bundlewatch": false,
-                "backendTesting": true,
-                "editorConfig": true,
-                "styleci": true
-            }
-        }
-    },
-    "minimum-stability": "dev",
-    "prefer-stable": true,
-    "autoload-dev": {
-        "psr-4": {
-            "huseyinfiliz\\flagify\\Tests\\": "tests/"
+        "flagrow": {
+            "discuss": "https://discuss.flarum.org/d/36703-flagify-flag-to-unapprove-extension"
         }
     },
     "scripts": {
-        "test": [
-            "@test:unit",
-            "@test:integration"
-        ],
-        "test:unit": "phpunit -c tests/phpunit.unit.xml",
-        "test:integration": "phpunit -c tests/phpunit.integration.xml",
-        "test:setup": "@php tests/integration/setup.php"
+        "test": "@test:integration",
+        "test:integration": "@php tests/integration.php"
     },
-    "scripts-description": {
-        "test": "Runs all tests.",
-        "test:unit": "Runs all unit tests.",
-        "test:integration": "Runs all integration tests.",
-        "test:setup": "Sets up a database for use with integration tests. Execute this only once."
+    "scripts-descriptions": {
+        "test": "Run all integration tests.",
+        "test:integration": "Run Flagify integration scenarios inside a rolled-back database transaction."
     },
-    "require-dev": {
-        "flarum/testing": "^2.1"
-    }
+    "minimum-stability": "dev",
+    "prefer-stable": true
 }
