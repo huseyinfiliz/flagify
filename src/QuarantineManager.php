@@ -35,7 +35,7 @@ class QuarantineManager
 
     public static function markQuarantinedPostAsPrivate(CommentPost $post): ?bool
     {
-        if ($post->flagify_hidden_at !== null && $post->flagify_mode === Settings::MODE_HIDE) {
+        if ($post->flagify_hidden_at !== null && $post->getAttribute('flagify_mode') === Settings::MODE_HIDE) {
             return true;
         }
 
@@ -115,7 +115,7 @@ class QuarantineManager
         $mode = $this->settings->actionMode();
 
         $post->flagify_hidden_at = $now;
-        $post->flagify_mode = $mode;
+        $post->setAttribute('flagify_mode', $mode);
         $post->save();
 
         if ($mode === Settings::MODE_HIDE && ($discussion = $post->discussion)) {
@@ -134,7 +134,9 @@ class QuarantineManager
                 $post->user?->refreshCommentCount()->save();
 
                 if ($this->extensions->isEnabled('flarum-tags') && $wasPublic) {
-                    foreach ($discussion->tags as $tag) {
+                    /** @var iterable<Tag> $tags */
+                    $tags = $discussion->getRelationValue('tags') ?? [];
+                    foreach ($tags as $tag) {
                         $this->adjustTagDiscussionCount($tag, -1);
 
                         if ((int) $tag->last_posted_discussion_id === (int) $discussion->id) {
@@ -153,7 +155,9 @@ class QuarantineManager
                 $post->user?->refreshCommentCount()->save();
 
                 if ($this->extensions->isEnabled('flarum-tags')) {
-                    foreach ($discussion->tags as $tag) {
+                    /** @var iterable<Tag> $tags */
+                    $tags = $discussion->getRelationValue('tags') ?? [];
+                    foreach ($tags as $tag) {
                         if ((int) $tag->last_posted_discussion_id === (int) $discussion->id) {
                             $tag->refreshLastPostedDiscussion()->save();
                         }
@@ -171,10 +175,10 @@ class QuarantineManager
             return;
         }
 
-        $wasHideMode = $post->flagify_mode === Settings::MODE_HIDE;
+        $wasHideMode = $post->getAttribute('flagify_mode') === Settings::MODE_HIDE;
 
         $post->flagify_hidden_at = null;
-        $post->flagify_mode = null;
+        $post->setAttribute('flagify_mode', null);
 
         if ($markReviewed) {
             $post->flagify_reviewed_at = Carbon::now();
@@ -200,7 +204,9 @@ class QuarantineManager
                 $post->user?->refreshCommentCount()->save();
 
                 if ($this->extensions->isEnabled('flarum-tags') && $wasPrivate && ! $discussion->is_private && $discussion->hidden_at === null) {
-                    foreach ($discussion->tags as $tag) {
+                    /** @var iterable<Tag> $tags */
+                    $tags = $discussion->getRelationValue('tags') ?? [];
+                    foreach ($tags as $tag) {
                         $this->adjustTagDiscussionCount($tag, 1);
                         $tag->refreshLastPostedDiscussion()->save();
                     }
@@ -214,7 +220,9 @@ class QuarantineManager
                 $post->user?->refreshCommentCount()->save();
 
                 if ($this->extensions->isEnabled('flarum-tags')) {
-                    foreach ($discussion->tags as $tag) {
+                    /** @var iterable<Tag> $tags */
+                    $tags = $discussion->getRelationValue('tags') ?? [];
+                    foreach ($tags as $tag) {
                         $tag->refreshLastPostedDiscussion()->save();
                     }
                 }

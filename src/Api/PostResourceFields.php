@@ -38,10 +38,10 @@ class PostResourceFields
                     && $context->getActor()->can('viewFlags', $post->discussion))
                 ->set(function (Post $post, bool $value, Context $context) {
                     if ($value === false && $post instanceof CommentPost && $post->flagify_hidden_at !== null) {
-                        $wasHideMode = $post->flagify_mode === Settings::MODE_HIDE;
+                        $wasHideMode = $post->getAttribute('flagify_mode') === Settings::MODE_HIDE;
 
                         $post->flagify_hidden_at = null;
-                        $post->flagify_mode = null;
+                        $post->setAttribute('flagify_mode', null);
                         $post->flagify_reviewed_at = Carbon::now();
 
                         $actor = $context->getActor();
@@ -56,7 +56,7 @@ class PostResourceFields
             Schema\Str::make('flagifyMode')
                 ->description('The active Flagify moderation mode (hide or warn) while the post is restricted.')
                 ->visible(fn (Post $post) => $post->flagify_hidden_at !== null)
-                ->get(fn (Post $post) => $post->flagify_mode),
+                ->get(fn (Post $post) => $post->getAttribute('flagify_mode')),
             Schema\DateTime::make('flagifyHiddenAt')
                 ->description('When Flagify quarantined or warned on this post.')
                 ->visible(fn (Post $post) => $post->flagify_hidden_at !== null)

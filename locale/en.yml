@@ -39,3 +39,10 @@ huseyinfiliz-flagify:
     post_controls:
       restore_button: "Restore post"
       clear_warning_button: "Clear warning"
+
+flarum-audit:
+  lib:
+    browser:
+      flagify:
+        post_quarantined: "Flagify quarantined {postuser}'s {post} in {discussion}"
+        post_restored: "Restored {postuser}'s {post} in {discussion} from Flagify quarantine"

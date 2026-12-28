@@ -11,7 +11,6 @@
 
 namespace huseyinfiliz\Flagify\Listener;
 
-use Flarum\Post\CommentPost;
 use Flarum\Post\Event\Hidden;
 use huseyinfiliz\Flagify\QuarantineManager;
 
@@ -26,7 +25,7 @@ class HandlePostHidden
     {
         $post = $event->post;
 
-        if (! ($post instanceof CommentPost) || $post->flagify_hidden_at === null) {
+        if ($post->flagify_hidden_at === null) {
             return;
         }
 

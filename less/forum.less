@@ -1,7 +1,7 @@
 // Avoid setting opacity < 1 directly on the <article> element, because that
 // creates a stacking context trapping post dropdowns and user hover cards.
 .Post--flagifyHidden {
-  .Post-header,
+  .Post-header > ul > li:not(.item-flagifyStatus),
   .Post-header > ul a,
   .PostUser .PostUser-name,
   .PostUser .PostUser-name a {
@@ -34,20 +34,54 @@
 }
 
 .Badge--flagifyHidden {
-  background: var(--alert-error-bg, #d83e3e);
-  color: var(--alert-error-color, #fff);
+  background: var(--control-danger-bg, #fdd);
+  color: var(--control-danger-color, #c0392b);
+}
+
+.Post-header > ul > li.item-flagifyStatus {
+  display: inline-block;
+  vertical-align: middle;
 }
 
 .Flagify-headerStatus {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
   font-weight: 600;
-  color: var(--muted-color);
+  line-height: 1.4;
+  vertical-align: middle;
+  white-space: nowrap;
+
+  > .icon {
+    font-size: 10px;
+  }
 
   &--warn {
-    color: var(--alert-error-color, #c05621);
+    background: var(--alert-bg, #fff2ae);
+    color: var(--alert-color, #ad6c00);
+  }
+
+  &--hidden {
+    background: var(--control-danger-bg, #fdd);
+    color: var(--control-danger-color, #c0392b);
+  }
+}
+
+[data-theme^="dark"] {
+  .Flagify-headerStatus--warn {
+    background: rgba(217, 119, 6, 0.22);
+    color: #fbbf24;
+  }
+
+  .Flagify-notice--warn {
+    border-inline-start-color: #fbbf24;
+
+    .Flagify-notice-message > .icon {
+      color: #fbbf24;
+    }
   }
 }
 
@@ -62,16 +96,24 @@
   border-radius: var(--border-radius);
   border-inline-start: 3px solid var(--muted-color);
   background: var(--control-bg);
-  color: var(--muted-color);
+  color: var(--text-color);
   font-size: 13px;
   line-height: 1.5;
 
   &--warn {
-    border-inline-start-color: #d97706;
+    border-inline-start-color: var(--alert-color, #ad6c00);
+
+    .Flagify-notice-message > .icon {
+      color: var(--alert-color, #ad6c00);
+    }
   }
 
   &--hidden {
-    border-inline-start-color: #d83e3e;
+    border-inline-start-color: var(--control-danger-color, #c0392b);
+
+    .Flagify-notice-message > .icon {
+      color: var(--control-danger-color, #c0392b);
+    }
   }
 }
 
@@ -89,4 +131,12 @@
 
 .Flagify-notice-toggle {
   flex-shrink: 0;
+  background: var(--body-bg);
+  color: var(--text-color);
+  border: 1px solid var(--control-bg-shaded, rgba(0, 0, 0, 0.12));
+
+  &:hover,
+  &:focus-visible {
+    background: var(--body-bg-shaded);
+  }
 }

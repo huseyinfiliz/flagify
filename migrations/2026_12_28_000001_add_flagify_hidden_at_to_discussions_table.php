@@ -22,6 +22,13 @@ return [
     },
 
     'down' => function (Builder $schema) {
+        if ($schema->hasColumn('discussions', 'flagify_hidden_at')) {
+            $schema->getConnection()
+                ->table('discussions')
+                ->whereNotNull('flagify_hidden_at')
+                ->update(['is_private' => false]);
+        }
+
         $schema->table('discussions', function (Blueprint $table) use ($schema) {
             if ($schema->hasColumn('discussions', 'flagify_hidden_at')) {
                 $table->dropIndex(['flagify_hidden_at']);
