@@ -29,7 +29,7 @@
         "flarum/flags": "^2.1"
     },
     "require-dev": {
-        "flarum/audit": "^2.0@RC",
+        "flarum/audit": "^2.1",
         "flarum/phpstan": "^2.1",
         "flarum/tags": "^2.1",
         "flarum/testing": "^2.1"

@@ -57,8 +57,8 @@ class FlagifyTagsTest extends TestCase
                 ['user_id' => 6, 'group_id' => 10],
             ],
             Tag::class => [
-                ['id' => 1, 'name' => 'Public', 'slug' => 'public', 'position' => 0, 'is_restricted' => 0, 'discussion_count' => 1],
-                ['id' => 2, 'name' => 'Restricted', 'slug' => 'restricted', 'position' => 1, 'is_restricted' => 1, 'discussion_count' => 1],
+                ['id' => 1, 'name' => 'Public', 'slug' => 'public', 'position' => 0, 'is_restricted' => false, 'discussion_count' => 1],
+                ['id' => 2, 'name' => 'Restricted', 'slug' => 'restricted', 'position' => 1, 'is_restricted' => true, 'discussion_count' => 1],
             ],
             'group_permission' => [
                 ['group_id' => 10, 'permission' => 'tag2.viewForum'],
@@ -68,17 +68,17 @@ class FlagifyTagsTest extends TestCase
                 ['group_id' => 11, 'permission' => 'tag2.discussion.viewFlags'],
             ],
             Discussion::class => [
-                ['id' => 1, 'title' => 'Public Discussion', 'slug' => 'public-disc', 'created_at' => '2026-12-28 11:00:00', 'last_posted_at' => '2026-12-28 11:00:00', 'user_id' => 2, 'first_post_id' => 1, 'last_post_id' => 1, 'last_post_number' => 1, 'comment_count' => 1, 'participant_count' => 1, 'is_private' => 0],
-                ['id' => 2, 'title' => 'Restricted Discussion', 'slug' => 'restricted-disc', 'created_at' => '2026-12-28 11:00:00', 'last_posted_at' => '2026-12-28 11:05:00', 'user_id' => 2, 'first_post_id' => 2, 'last_post_id' => 3, 'last_post_number' => 2, 'comment_count' => 2, 'participant_count' => 1, 'is_private' => 0],
+                ['id' => 1, 'title' => 'Public Discussion', 'slug' => 'public-disc', 'created_at' => '2026-12-28 11:00:00', 'last_posted_at' => '2026-12-28 11:00:00', 'user_id' => 2, 'first_post_id' => 1, 'last_post_id' => 1, 'last_post_number' => 1, 'comment_count' => 1, 'participant_count' => 1, 'is_private' => false],
+                ['id' => 2, 'title' => 'Restricted Discussion', 'slug' => 'restricted-disc', 'created_at' => '2026-12-28 11:00:00', 'last_posted_at' => '2026-12-28 11:05:00', 'user_id' => 2, 'first_post_id' => 2, 'last_post_id' => 3, 'last_post_number' => 2, 'comment_count' => 2, 'participant_count' => 1, 'is_private' => false],
             ],
             'discussion_tag' => [
                 ['discussion_id' => 1, 'tag_id' => 1],
                 ['discussion_id' => 2, 'tag_id' => 2],
             ],
             Post::class => [
-                ['id' => 1, 'discussion_id' => 1, 'number' => 1, 'created_at' => '2026-12-28 11:00:00', 'user_id' => 2, 'type' => 'comment', 'content' => '<t><p>Public opening post.</p></t>', 'is_private' => 0],
-                ['id' => 2, 'discussion_id' => 2, 'number' => 1, 'created_at' => '2026-12-28 11:00:00', 'user_id' => 2, 'type' => 'comment', 'content' => '<t><p>Restricted opening post.</p></t>', 'is_private' => 0],
-                ['id' => 3, 'discussion_id' => 2, 'number' => 2, 'created_at' => '2026-12-28 11:05:00', 'user_id' => 2, 'type' => 'comment', 'content' => '<t><p>Restricted reply.</p></t>', 'is_private' => 0],
+                ['id' => 1, 'discussion_id' => 1, 'number' => 1, 'created_at' => '2026-12-28 11:00:00', 'user_id' => 2, 'type' => 'comment', 'content' => '<t><p>Public opening post.</p></t>', 'is_private' => false],
+                ['id' => 2, 'discussion_id' => 2, 'number' => 1, 'created_at' => '2026-12-28 11:00:00', 'user_id' => 2, 'type' => 'comment', 'content' => '<t><p>Restricted opening post.</p></t>', 'is_private' => false],
+                ['id' => 3, 'discussion_id' => 2, 'number' => 2, 'created_at' => '2026-12-28 11:05:00', 'user_id' => 2, 'type' => 'comment', 'content' => '<t><p>Restricted reply.</p></t>', 'is_private' => false],
             ],
         ]);
     }

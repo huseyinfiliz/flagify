@@ -62,15 +62,15 @@ class FlagifyApiTest extends TestCase
                 ['group_id' => 10, 'permission' => 'discussion.bypassFlagify'],
             ],
             Discussion::class => [
-                ['id' => 1, 'title' => 'Main Discussion', 'slug' => 'main-discussion', 'created_at' => '2026-12-28 11:00:00', 'last_posted_at' => '2026-12-28 11:07:00', 'user_id' => 2, 'first_post_id' => 1, 'last_post_id' => 5, 'last_post_number' => 4, 'comment_count' => 4, 'participant_count' => 3, 'is_private' => 0],
-                ['id' => 2, 'title' => 'Solo Opening Discussion', 'slug' => 'solo-opening', 'created_at' => '2026-12-28 11:00:00', 'last_posted_at' => '2026-12-28 11:00:00', 'user_id' => 2, 'first_post_id' => 3, 'last_post_id' => 3, 'last_post_number' => 1, 'comment_count' => 1, 'participant_count' => 1, 'is_private' => 0],
+                ['id' => 1, 'title' => 'Main Discussion', 'slug' => 'main-discussion', 'created_at' => '2026-12-28 11:00:00', 'last_posted_at' => '2026-12-28 11:07:00', 'user_id' => 2, 'first_post_id' => 1, 'last_post_id' => 5, 'last_post_number' => 4, 'comment_count' => 4, 'participant_count' => 3, 'is_private' => false],
+                ['id' => 2, 'title' => 'Solo Opening Discussion', 'slug' => 'solo-opening', 'created_at' => '2026-12-28 11:00:00', 'last_posted_at' => '2026-12-28 11:00:00', 'user_id' => 2, 'first_post_id' => 3, 'last_post_id' => 3, 'last_post_number' => 1, 'comment_count' => 1, 'participant_count' => 1, 'is_private' => false],
             ],
             Post::class => [
-                ['id' => 1, 'discussion_id' => 1, 'number' => 1, 'created_at' => '2026-12-28 11:00:00', 'user_id' => 2, 'type' => 'comment', 'content' => '<t><p>First post.</p></t>', 'is_private' => 0],
-                ['id' => 2, 'discussion_id' => 1, 'number' => 2, 'created_at' => '2026-12-28 11:05:00', 'user_id' => 2, 'type' => 'comment', 'content' => '<t><p>Reply post.</p></t>', 'is_private' => 0],
-                ['id' => 3, 'discussion_id' => 2, 'number' => 1, 'created_at' => '2026-12-28 11:00:00', 'user_id' => 2, 'type' => 'comment', 'content' => '<t><p>Opening post.</p></t>', 'is_private' => 0],
-                ['id' => 4, 'discussion_id' => 1, 'number' => 3, 'created_at' => '2026-12-28 11:06:00', 'user_id' => 5, 'type' => 'comment', 'content' => '<t><p>Bypass user post.</p></t>', 'is_private' => 0],
-                ['id' => 5, 'discussion_id' => 1, 'number' => 4, 'created_at' => '2026-12-28 11:07:00', 'user_id' => 1, 'type' => 'comment', 'content' => '<t><p>Admin post.</p></t>', 'is_private' => 0],
+                ['id' => 1, 'discussion_id' => 1, 'number' => 1, 'created_at' => '2026-12-28 11:00:00', 'user_id' => 2, 'type' => 'comment', 'content' => '<t><p>First post.</p></t>', 'is_private' => false],
+                ['id' => 2, 'discussion_id' => 1, 'number' => 2, 'created_at' => '2026-12-28 11:05:00', 'user_id' => 2, 'type' => 'comment', 'content' => '<t><p>Reply post.</p></t>', 'is_private' => false],
+                ['id' => 3, 'discussion_id' => 2, 'number' => 1, 'created_at' => '2026-12-28 11:00:00', 'user_id' => 2, 'type' => 'comment', 'content' => '<t><p>Opening post.</p></t>', 'is_private' => false],
+                ['id' => 4, 'discussion_id' => 1, 'number' => 3, 'created_at' => '2026-12-28 11:06:00', 'user_id' => 5, 'type' => 'comment', 'content' => '<t><p>Bypass user post.</p></t>', 'is_private' => false],
+                ['id' => 5, 'discussion_id' => 1, 'number' => 4, 'created_at' => '2026-12-28 11:07:00', 'user_id' => 1, 'type' => 'comment', 'content' => '<t><p>Admin post.</p></t>', 'is_private' => false],
             ],
         ]);
     }
