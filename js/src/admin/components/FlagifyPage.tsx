@@ -18,14 +18,9 @@ export default class FlagifyPage extends ExtensionPage {
   private defaultValues: Record<string, string> = {};
 
   private ensureSettings() {
-    const thresholdFallback = String(
-      app.forum.attribute<number>("flagifyThreshold") || 3,
-    );
-    const actionModeFallback =
-      app.forum.attribute<string>("flagifyActionMode") || "hide";
-    const firstPostFallback =
-      app.forum.attribute<string>("flagifyFirstPostBehavior") ||
-      "hide_discussion";
+    const thresholdFallback = "3";
+    const actionModeFallback = "hide";
+    const firstPostFallback = "hide_discussion";
     const autoRestoreFallback =
       app.forum.attribute<boolean>("flagifyAutoRestoreOnDismiss") === false
         ? "0"

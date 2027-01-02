@@ -9,6 +9,8 @@
  * file that was distributed with this source code.
  */
 
+use Flarum\Post\CommentPost;
+use huseyinfiliz\Flagify\RollbackPrivacy;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Schema\Builder;
 
@@ -31,11 +33,13 @@ return [
 
     'down' => function (Builder $schema) {
         if ($schema->hasColumn('posts', 'flagify_hidden_at') && $schema->hasColumn('posts', 'flagify_mode')) {
-            $schema->getConnection()
+            $records = $schema->getConnection()
                 ->table('posts')
+                ->where('type', 'comment')
                 ->whereNotNull('flagify_hidden_at')
-                ->where('flagify_mode', 'hide')
-                ->update(['is_private' => false]);
+                ->where('flagify_mode', 'hide');
+
+            RollbackPrivacy::restore($records, CommentPost::class);
         }
 
         $schema->table('posts', function (Blueprint $table) use ($schema) {

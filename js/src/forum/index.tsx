@@ -5,13 +5,15 @@ import Button from "flarum/common/components/Button";
 import Icon from "flarum/common/components/Icon";
 import type Model from "flarum/common/Model";
 import Discussion from "flarum/common/models/Discussion";
-import Post from "flarum/common/models/Post";
+import type Post from "flarum/common/models/Post";
 import classList from "flarum/common/utils/classList";
 import Comment from "flarum/forum/components/Comment";
 import CommentPost from "flarum/forum/components/CommentPost";
 import DiscussionListItem from "flarum/forum/components/DiscussionListItem";
 import PostComponent from "flarum/forum/components/Post";
 import PostControls from "flarum/forum/utils/PostControls";
+
+export { default as extend } from "./extend";
 
 type FlagModel = Model & {
   type: () => string;
@@ -62,17 +64,6 @@ function forgetUserFlags(post: FlagifyPost): void {
 app.initializers.add(
   "huseyinfiliz-flagify",
   () => {
-    const discussionProto = Discussion.prototype as FlagifyDiscussion;
-    discussionProto.flagifyHidden = Discussion.attribute("flagifyHidden");
-
-    const postProto = Post.prototype as FlagifyPost;
-    postProto.flagifyHidden = Post.attribute("flagifyHidden");
-    postProto.flagifyMode = Post.attribute("flagifyMode");
-    postProto.flagifyHiddenAt = Post.attribute("flagifyHiddenAt", (value) =>
-      value ? new Date(value as string) : null,
-    );
-    postProto.canManageFlagify = Post.attribute("canManageFlagify");
-
     extend(Discussion.prototype, "badges", function (items) {
       if ((this as FlagifyDiscussion).flagifyHidden() && !items.has("hidden")) {
         items.add(

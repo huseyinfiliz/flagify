@@ -53,9 +53,6 @@ return [
         ->default(Settings::ACTION_MODE, Settings::MODE_HIDE)
         ->default(Settings::FIRST_POST_BEHAVIOR, Settings::FIRST_POST_HIDE_DISCUSSION)
         ->default(Settings::AUTO_RESTORE_ON_DISMISS, true)
-        ->serializeToForum('flagifyThreshold', Settings::THRESHOLD, fn ($value) => max(1, (int) ($value ?: Settings::DEFAULT_THRESHOLD)))
-        ->serializeToForum('flagifyActionMode', Settings::ACTION_MODE, fn ($value) => in_array($value, [Settings::MODE_HIDE, Settings::MODE_WARN], true) ? $value : Settings::MODE_HIDE)
-        ->serializeToForum('flagifyFirstPostBehavior', Settings::FIRST_POST_BEHAVIOR, fn ($value) => in_array($value, [Settings::FIRST_POST_HIDE_DISCUSSION, Settings::FIRST_POST_HIDE_POST_ONLY, Settings::FIRST_POST_EXEMPT], true) ? $value : Settings::FIRST_POST_HIDE_DISCUSSION)
         ->serializeToForum('flagifyAutoRestoreOnDismiss', Settings::AUTO_RESTORE_ON_DISMISS, 'boolval'),
 
     (new Extend\ModelPrivate(CommentPost::class))

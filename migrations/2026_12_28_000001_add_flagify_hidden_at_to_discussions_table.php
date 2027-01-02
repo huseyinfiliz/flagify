@@ -9,6 +9,8 @@
  * file that was distributed with this source code.
  */
 
+use Flarum\Discussion\Discussion;
+use huseyinfiliz\Flagify\RollbackPrivacy;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Schema\Builder;
 
@@ -23,10 +25,11 @@ return [
 
     'down' => function (Builder $schema) {
         if ($schema->hasColumn('discussions', 'flagify_hidden_at')) {
-            $schema->getConnection()
+            $records = $schema->getConnection()
                 ->table('discussions')
-                ->whereNotNull('flagify_hidden_at')
-                ->update(['is_private' => false]);
+                ->whereNotNull('flagify_hidden_at');
+
+            RollbackPrivacy::restore($records, Discussion::class);
         }
 
         $schema->table('discussions', function (Blueprint $table) use ($schema) {
